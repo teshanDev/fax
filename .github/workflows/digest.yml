@@ -1,0 +1,58 @@
+name: Daily Digest Pipeline
+
+on:
+  schedule:
+    # 06:30 Asia/Colombo (UTC+05:30, no DST) = 01:00 UTC
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: fax-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'openai' }}
+      LLM_FALLBACK_PROVIDER: ${{ vars.LLM_FALLBACK_PROVIDER || 'gemini' }}
+      LLM_CHEAP_MODEL: ${{ vars.LLM_CHEAP_MODEL }}
+      LLM_MID_MODEL: ${{ vars.LLM_MID_MODEL }}
+      LLM_STRONG_MODEL: ${{ vars.LLM_STRONG_MODEL }}
+      EMBEDDING_MODEL: ${{ vars.EMBEDDING_MODEL }}
+      EMBEDDING_DIM: ${{ vars.EMBEDDING_DIM || '1536' }}
+      DAILY_BUDGET_USD: ${{ vars.DAILY_BUDGET_USD || '0.50' }}
+      MONTHLY_BUDGET_USD: ${{ vars.MONTHLY_BUDGET_USD || '5.00' }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run database migrations
+        if: ${{ env.DATABASE_URL != '' }}
+        run: alembic upgrade head
+
+      - name: Run daily digest pipeline
+        run: |
+          python -m app.understand --once
+          python -m app.judge --once
+
+      - name: Print LLM spend summary
+        if: ${{ env.DATABASE_URL != '' }}
+        run: python -m app.llm.usage
