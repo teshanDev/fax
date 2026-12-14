@@ -1,0 +1,17 @@
+# Final ranking weights and selection rules for the FAX Judgment Layer.
+# Weights apply to normalized [0.0, 1.0] component scores.
+# life_impact MUST remain the highest weight per docs/PROJECT_CONTEXT.md.
+
+weights:
+  life_impact: 0.40
+  market_impact: 0.20
+  entity_importance: 0.15
+  velocity: 0.10
+  source_credibility: 0.08
+  recency_decay: 0.07
+
+selection:
+  per_field_limit: 10
+  max_per_theme: 3
+  recency_half_life_hours: 18.0
+  anomaly_boost_points: 1.5

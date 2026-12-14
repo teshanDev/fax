@@ -1,0 +1,102 @@
+# Source registry for the FAX Collector.
+# field_hint values map to the 4 target fields in docs/PROJECT_CONTEXT.md:
+#   - tech
+#   - sri_lanka_legal_economic
+#   - markets
+#   - global_economics
+
+sources:
+  # --- Tech ---
+  - name: Hacker News
+    type: api
+    adapter: hacker_news
+    url: https://hacker-news.firebaseio.com/v0/topstories.json
+    field_hint: tech
+    credibility: 0.78
+
+  - name: The Verge
+    type: rss
+    url: https://www.theverge.com/rss/index.xml
+    field_hint: tech
+    credibility: 0.80
+
+  - name: Ars Technica
+    type: rss
+    url: https://feeds.arstechnica.com/arstechnica/index
+    field_hint: tech
+    credibility: 0.85
+
+  - name: TechCrunch
+    type: rss
+    url: https://techcrunch.com/feed/
+    field_hint: tech
+    credibility: 0.82
+
+  # --- Sri Lankan Legal / Economic ---
+  - name: EconomyNext
+    type: rss
+    url: https://economynext.com/feed/
+    field_hint: sri_lanka_legal_economic
+    credibility: 0.85
+
+  - name: Daily FT
+    type: scrape
+    adapter: daily_ft
+    url: https://www.ft.lk/
+    field_hint: sri_lanka_legal_economic
+    credibility: 0.85
+
+  - name: Daily Mirror Business
+    type: scrape
+    adapter: daily_mirror
+    url: https://www.dailymirror.lk/business
+    field_hint: sri_lanka_legal_economic
+    credibility: 0.80
+
+  - name: Newswire
+    type: rss
+    url: https://www.newswire.lk/feed/
+    field_hint: sri_lanka_legal_economic
+    credibility: 0.78
+
+  - name: CBSL Press Releases
+    type: scrape
+    adapter: cbsl
+    url: https://www.cbsl.gov.lk/en/press/press-releases
+    field_hint: sri_lanka_legal_economic
+    credibility: 0.98
+
+  # --- Stock Market (CSE + Global) ---
+  - name: CSE Announcements
+    type: api
+    adapter: cse
+    url: https://www.cse.lk/api/approvedAnnouncement
+    field_hint: markets
+    credibility: 0.98
+
+  - name: Finnhub News
+    type: api
+    adapter: finnhub
+    url: https://finnhub.io/api/v1/news?category=general
+    field_hint: markets
+    credibility: 0.82
+
+  # --- Global Economics ---
+  - name: Reuters Business & World
+    type: rss
+    url: https://news.google.com/rss/search?q=site:reuters.com/business+OR+site:reuters.com/world+when:24h&ceid=US:en&hl=en-US&gl=US
+    field_hint: global_economics
+    credibility: 0.92
+
+  - name: IMF News
+    type: rss
+    url: https://news.google.com/rss/search?q=site:imf.org+when:7d&ceid=US:en&hl=en-US&gl=US
+    field_hint: global_economics
+    credibility: 0.95
+
+  - name: World Bank News
+    type: api
+    adapter: world_bank
+    url: https://search.worldbank.org/api/v2/news?format=json&rows=20&os=0
+    field_hint: global_economics
+    credibility: 0.95

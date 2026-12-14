@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Tech Sample Feed</title>
+    <link>https://example.com/</link>
+    <description>Sample RSS</description>
+    <item>
+      <title>OpenAI Cuts API Token Pricing</title>
+      <link>https://example.com/news/openai-pricing?utm_source=rss&amp;utm_medium=feed</link>
+      <description>&lt;p&gt;Lower token costs benefit freelance AI agent builders.&lt;/p&gt;</description>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Duplicate Headline</title>
+      <link>https://example.com/news/dup-one</link>
+      <description>Same exact summary for hash dedupe test.</description>
+      <pubDate>Sun, 13 Dec 2026 07:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

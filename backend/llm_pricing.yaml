@@ -1,0 +1,54 @@
+# Token pricing per 1,000,000 (1M) tokens in USD.
+# Replace every TODO placeholder with exact values from the official pricing pages:
+#   - OpenAI: https://openai.com/api/pricing/
+#   - Gemini: https://ai.google.dev/gemini-api/docs/pricing
+#
+# Structure:
+#   providers:
+#     <provider_name>:
+#       <model_id_matching_env>:
+#         input_per_1m: <float USD per 1M input tokens>
+#         output_per_1m: <float USD per 1M output tokens>
+
+providers:
+  openai:
+    gpt-6-luna:
+      input_per_1m: 0.10
+      output_per_1m: 0.50
+    gpt-6.1-terra:
+      input_per_1m: 1.00
+      output_per_1m: 5.00
+    text-embedding-3-small:
+      input_per_1m: 0.02
+      output_per_1m: 0.0
+    # TODO: Add the exact model IDs you set in LLM_CHEAP_MODEL, LLM_MID_MODEL, LLM_STRONG_MODEL, EMBEDDING_MODEL
+    example-cheap-model:
+      input_per_1m: null   # TODO: fill USD per 1M input tokens from OpenAI pricing page
+      output_per_1m: null  # TODO: fill USD per 1M output tokens from OpenAI pricing page
+    example-mid-model:
+      input_per_1m: null   # TODO: fill USD per 1M input tokens from OpenAI pricing page
+      output_per_1m: null  # TODO: fill USD per 1M output tokens from OpenAI pricing page
+    example-strong-model:
+      input_per_1m: null   # TODO: fill USD per 1M input tokens from OpenAI pricing page
+      output_per_1m: null  # TODO: fill USD per 1M output tokens from OpenAI pricing page
+    example-embedding-model:
+      input_per_1m: null   # TODO: fill USD per 1M input tokens from OpenAI pricing page
+      output_per_1m: 0.0
+
+  gemini:
+    gemini-3.5-flash-lite:
+      input_per_1m: 0.30
+      output_per_1m: 2.50
+    gemini-3.8-flash:
+      input_per_1m: 0.75
+      output_per_1m: 3.75
+    gemini-embedding-2:
+      input_per_1m: 0.20
+      output_per_1m: 0.0
+    # TODO: Add the exact model IDs you set in LLM_FALLBACK_*_MODEL (free tier = 0.0)
+    example-gemini-flash-model:
+      input_per_1m: 0.0    # TODO: verify free-tier / paid USD per 1M input tokens on Google AI pricing page
+      output_per_1m: 0.0   # TODO: verify free-tier / paid USD per 1M output tokens on Google AI pricing page
+    example-gemini-embedding-model:
+      input_per_1m: 0.0    # TODO: verify free-tier / paid USD per 1M input tokens on Google AI pricing page
+      output_per_1m: 0.0

@@ -1,0 +1,197 @@
+# High-leverage entity watchlist used by the Understanding Layer.
+# Personal, legal, health, or family stories about these entities are NEVER discounted.
+# Weights are on a 0.0 - 1.0 scale.
+
+entities:
+  # --- Central Bankers & Macro Institutions ---
+  - name: Central Bank of Sri Lanka
+    category: institution
+    weight: 1.0
+    aliases: ["CBSL", "Central Bank of Sri Lanka", "Monetary Policy Board"]
+
+  - name: Nandalal Weerasinghe
+    category: central_banker
+    weight: 0.95
+    aliases: ["Dr. Nandalal Weerasinghe", "Governor Nandalal"]
+
+  - name: International Monetary Fund
+    category: institution
+    weight: 0.95
+    aliases: ["IMF", "Extended Fund Facility", "EFF"]
+
+  - name: Kristalina Georgieva
+    category: central_banker
+    weight: 0.85
+    aliases: ["Georgieva"]
+
+  - name: World Bank
+    category: institution
+    weight: 0.85
+    aliases: ["World Bank", "IBRD", "IDA"]
+
+  - name: Federal Reserve
+    category: institution
+    weight: 0.95
+    aliases: ["Fed", "FOMC", "US Federal Reserve"]
+
+  - name: Jerome Powell
+    category: central_banker
+    weight: 0.90
+    aliases: ["Powell", "Chair Powell"]
+
+  - name: European Central Bank
+    category: institution
+    weight: 0.80
+    aliases: ["ECB"]
+
+  - name: Christine Lagarde
+    category: central_banker
+    weight: 0.80
+    aliases: ["Lagarde"]
+
+  # --- Sri Lankan Ministries, Regulators & Local Ecosystem ---
+  - name: Ministry of Finance Sri Lanka
+    category: ministry
+    weight: 0.95
+    aliases: ["Ministry of Finance", "Treasury Sri Lanka", "Sri Lanka Treasury"]
+
+  - name: Inland Revenue Department
+    category: ministry
+    weight: 0.95
+    aliases: ["IRD", "Inland Revenue"]
+
+  - name: Public Utilities Commission of Sri Lanka
+    category: ministry
+    weight: 0.90
+    aliases: ["PUCSL", "CEB", "Ceylon Electricity Board", "Ceylon Petroleum Corporation", "CPC"]
+
+  - name: Telecommunications Regulatory Commission
+    category: ministry
+    weight: 0.85
+    aliases: ["TRCSL", "SLT", "Sri Lanka Telecom", "Dialog Axiata"]
+
+  - name: Securities and Exchange Commission of Sri Lanka
+    category: institution
+    weight: 0.85
+    aliases: ["SEC Sri Lanka", "Colombo Stock Exchange", "CSE"]
+
+  - name: University Grants Commission
+    category: ministry
+    weight: 0.85
+    aliases: ["UGC", "SLIIT", "Ministry of Education"]
+
+  # --- Major CSE Companies & Sri Lankan Finance ---
+  - name: Capital Alliance
+    category: cse_company
+    weight: 1.0
+    aliases: ["CAL", "CALT", "Capital Alliance Holdings", "CAL Fixed Income"]
+
+  - name: John Keells Holdings
+    category: cse_company
+    weight: 0.90
+    aliases: ["JKH", "JKH.N0000", "Krishan Balendra"]
+
+  - name: Commercial Bank of Ceylon
+    category: cse_company
+    weight: 0.85
+    aliases: ["COMB", "COMB.N0000", "Commercial Bank"]
+
+  - name: Hatton National Bank
+    category: cse_company
+    weight: 0.85
+    aliases: ["HNB", "HNB.N0000"]
+
+  - name: Sampath Bank
+    category: cse_company
+    weight: 0.85
+    aliases: ["SAMP", "SAMP.N0000"]
+
+  - name: LOLC Holdings
+    category: cse_company
+    weight: 0.85
+    aliases: ["LOLC", "LOLC.N0000"]
+
+  - name: Hayleys
+    category: cse_company
+    weight: 0.80
+    aliases: ["HAYL", "HAYL.N0000", "Dhammika Perera"]
+
+  - name: Dialog Axiata
+    category: cse_company
+    weight: 0.90
+    aliases: ["DIAL", "DIAL.N0000", "Dialog"]
+
+  - name: Sri Lanka Telecom
+    category: cse_company
+    weight: 0.85
+    aliases: ["SLTL", "SLTL.N0000", "SLT-Mobitel"]
+
+  - name: Lanka IOC
+    category: cse_company
+    weight: 0.80
+    aliases: ["LIOC", "LIOC.N0000"]
+
+  # --- Top Tech / AI Firms & CEOs ---
+  - name: OpenAI
+    category: tech_firm
+    weight: 1.0
+    aliases: ["ChatGPT", "Sam Altman"]
+
+  - name: Anthropic
+    category: tech_firm
+    weight: 0.95
+    aliases: ["Claude", "Dario Amodei"]
+
+  - name: Google
+    category: tech_firm
+    weight: 0.95
+    finnhub_ticker: GOOGL
+    aliases: ["Alphabet", "GOOGL", "GOOG", "DeepMind", "Gemini", "Sundar Pichai"]
+
+  - name: Microsoft
+    category: tech_firm
+    weight: 0.95
+    finnhub_ticker: MSFT
+    aliases: ["MSFT", "Satya Nadella", "Azure", "GitHub"]
+
+  - name: NVIDIA
+    category: tech_firm
+    weight: 0.95
+    finnhub_ticker: NVDA
+    aliases: ["NVDA", "Jensen Huang"]
+
+  - name: Apple
+    category: tech_firm
+    weight: 0.90
+    finnhub_ticker: AAPL
+    aliases: ["AAPL", "Tim Cook"]
+
+  - name: Meta
+    category: tech_firm
+    weight: 0.90
+    finnhub_ticker: META
+    aliases: ["META", "Mark Zuckerberg"]
+
+  - name: Amazon
+    category: tech_firm
+    weight: 0.90
+    finnhub_ticker: AMZN
+    aliases: ["AMZN", "AWS", "Andy Jassy"]
+
+  - name: Tesla
+    category: tech_firm
+    weight: 0.85
+    finnhub_ticker: TSLA
+    aliases: ["TSLA", "Elon Musk"]
+
+  - name: TSMC
+    category: tech_firm
+    weight: 0.85
+    finnhub_ticker: TSM
+    aliases: ["TSM", "Taiwan Semiconductor"]
+
+  # --- Freelance & Payment Platforms ---
+  - name: Freelance & Remittance Platforms
+    category: platform
+    weight: 0.95
+    aliases: ["Upwork", "Fiverr", "Stripe", "Payoneer", "Wise", "PayPal"]
